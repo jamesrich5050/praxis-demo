@@ -9,11 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PraxisPilot">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#14213d" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1526" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#990033" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#6d1327" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<title>PraxisPilot · Interaktive iPhone-Demo für Frauenarztpraxis [Name]</title>
+<title>PraxisPilot · Interaktive iPhone-Demo für Frauenarztpraxis Dr. Holger Bartnitzky</title>
 <style>
 @layer reset, tokens, base, components, utilities;
 
@@ -33,21 +33,21 @@
   :root {
     color-scheme: light dark;
     /* Brand & surfaces (Light) */
-    --navy: #14213d;
-    --navy-deep: #0f1a31;
-    --navy-2: #1f335c;
-    --accent: #c24e00;
-    --accent-hover: #a34000;
+    --navy: #990033;
+    --navy-deep: #6d1327;
+    --navy-2: #991A36;
+    --accent: #991A36;
+    --accent-hover: #83162e;
     --accent-on: #ffffff;
-    --amber: #f49b38;
-    --amber-on: #101b33;
-    --header-accent: #ffb35c;
+    --amber: #FDE286;
+    --amber-on: #6d1327;
+    --header-accent: #FDE286;
 
     --bg: #eef2f6;
     --card: #ffffff;
     --card-subtle: #f6f8fb;
-    --card-draft: #fffaf2;
-    --card-draft-line: #e9c9a2;
+    --card-draft: #fff8e4;
+    --card-draft-line: #FDE286;
     --text: #1c2430;
     --muted: #4c5666;
     --line: #d4dde8;
@@ -62,8 +62,8 @@
     --danger: #9f1f24;
     --danger-bg: #fdecec;
 
-    --orange-pill-fg: #8f3a00;
-    --orange-pill-bg: #fff2e4;
+    --orange-pill-fg: #6d1327;
+    --orange-pill-bg: #fde89f;
 
     --blue-fg: #14498a;
     --blue-bg: #e8f1fc;
@@ -73,7 +73,7 @@
     --sms-wa-fg: #142818;
     --sms-wa-line: #b7dfa0;
 
-    --focus-ring: #c24e00;
+    --focus-ring: #991A36;
     --shadow-card: 0 1px 2px rgba(20, 33, 61, 0.05), 0 6px 18px rgba(20, 33, 61, 0.06);
     --shadow-nav: 0 4px 14px rgba(15, 26, 49, 0.22);
     --radius-card: 16px;
@@ -85,21 +85,21 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --navy: #0f1a30;
-      --navy-deep: #0a1222;
-      --navy-2: #192b4d;
-      --accent: #f59e3d;
-      --accent-hover: #ffae52;
-      --accent-on: #101b33;
-      --amber: #f59e3d;
-      --amber-on: #101b33;
-      --header-accent: #ffb866;
+      --navy: #6d1327;
+      --navy-deep: #4a0c1a;
+      --navy-2: #991A36;
+      --accent: #FDE286;
+      --accent-hover: #fde89f;
+      --accent-on: #6d1327;
+      --amber: #FDE286;
+      --amber-on: #6d1327;
+      --header-accent: #FDE286;
 
       --bg: #0c1320;
       --card: #172030;
       --card-subtle: #1e293d;
-      --card-draft: #231f1a;
-      --card-draft-line: #664928;
+      --card-draft: #2a2114;
+      --card-draft-line: #8a7340;
       --text: #e8edf5;
       --muted: #a9b6c9;
       --line: #2d3b52;
@@ -114,8 +114,8 @@
       --danger: #ffb4b8;
       --danger-bg: #3d171a;
 
-      --orange-pill-fg: #ffc78a;
-      --orange-pill-bg: #3b2410;
+      --orange-pill-fg: #FDE286;
+      --orange-pill-bg: #3a2c12;
 
       --blue-fg: #9ec8ff;
       --blue-bg: #162c49;
@@ -125,7 +125,7 @@
       --sms-wa-fg: #e2f8e8;
       --sms-wa-line: #2c5c3f;
 
-      --focus-ring: #ffb866;
+      --focus-ring: #FDE286;
       --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.25);
       --shadow-nav: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
@@ -228,7 +228,7 @@
   .hdr-sub {
     margin: 0.25rem 0 0.65rem;
     font-size: 0.84rem;
-    color: #d6e0f0;
+    color: #f6e7ea;
   }
 
   .badge {
@@ -256,6 +256,7 @@
     margin-block-start: 0.75rem;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
     background: rgba(255, 255, 255, 0.11);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -267,14 +268,14 @@
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #dce6f7;
+    color: #f8eef0;
     margin: 0;
     white-space: nowrap;
     font-weight: 700;
   }
 
   .ws-bar input {
-    flex: 1;
+    flex: 1 1 100%;
     min-inline-size: 0;
     background: transparent;
     border: 0;
@@ -286,7 +287,7 @@
   }
 
   .ws-bar input::placeholder {
-    color: #c2d0e6;
+    color: #f0d5dc;
   }
 
   nav.tabs-nav {
@@ -553,7 +554,7 @@
 
   @media (prefers-color-scheme: dark) {
     .btn-navy {
-      background: #27406e;
+      background: #991A36;
       color: #ffffff;
     }
   }
@@ -1211,17 +1212,17 @@
     margin: 0.75rem auto 0;
     padding: 0.7rem 0.9rem;
     border-radius: 12px;
-    background: #fff4e5;
-    border: 1px solid #e0a15a;
-    color: #6a3b00;
+    background: #fff8e1;
+    border: 1px solid #FDE286;
+    color: #6d1327;
     font-size: 0.86rem;
     line-height: 1.4;
   }
   @media (prefers-color-scheme: dark) {
     .demo-banner {
-      background: #3b2a14;
-      border-color: #a87432;
-      color: #ffe2b8;
+      background: #3a2c12;
+      border-color: #8a7340;
+      color: #FDE286;
     }
   }
 </style>
@@ -1243,7 +1244,7 @@
     </div>
     <div class="ws-bar">
       <label for="workshop">Praxis:</label>
-      <input id="workshop" type="text" value="Frauenarztpraxis [Name]" autocomplete="off">
+      <input id="workshop" type="text" value="Frauenarztpraxis Dr. Holger Bartnitzky" autocomplete="off">
     </div>
   </div>
 </header>
@@ -1414,7 +1415,7 @@
     </div>
 
     <label for="bLink">Direkter Google-Bewertungslink (Platzhalter)</label>
-    <input id="bLink" type="url" inputmode="url" value="https://g.page/r/frauenarztpraxis-name-platzhalter/review">
+    <input id="bLink" type="url" inputmode="url" value="https://g.page/r/frauenarztpraxis-bartnitzky-demo/review">
 
     <button class="btn btn-primary" id="genBoostBtn" type="button">Bewertungs-Nachricht erzeugen</button>
   </div>
@@ -1558,24 +1559,10 @@
   </div>
 </section>
 
-<!-- ==================== HINWEIS ZUR DEMO ==================== -->
-<details class="bonus" id="pricingDetails">
-  <summary>
-    <span>Hinweis zu dieser Demo</span>
-    <span class="sum-right">
-      <span class="step-pill ok">Nur Demo</span>
-      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </span>
-  </summary>
-  <p class="note">Diese Demo zeigt denselben Ablauf wie die WerkstattPilot-Demo, inhaltlich angepasst an eine Frauenarztpraxis. „Frauenarztpraxis [Name]“ ist ein Platzhalter. Alle Namen, Nummern und Angaben sind erfunden. Es werden keine Daten übertragen und nichts wird versendet.</p>
-  <p class="note">Vor einem echten Einsatz mit Patientendaten wären unter anderem die ärztliche Schweigepflicht, ein Vertrag zur Auftragsverarbeitung und die Frage zu klären, welche Dienste Gesundheitsdaten überhaupt verarbeiten dürfen. Diese Demo klärt das nicht.</p>
-  <p class="note">PraxisPilot · Demo · Luis Somer · Willich-Neersen</p>
-</details>
-
 <textarea id="copyFallback" readonly aria-hidden="true" tabindex="-1" class="copy-fallback"></textarea>
 </main>
 
-<footer>PraxisPilot · Interaktive Demo für Frauenarztpraxis [Name] · 100 % lokal &amp; offline · Demo mit erfundenen Beispieldaten · nichts wird versendet · Luis Somer (Willich-Neersen)</footer>
+<footer>PraxisPilot · Interaktive Demo für Frauenarztpraxis Dr. Holger Bartnitzky · 100 % lokal &amp; offline · Demo mit erfundenen Beispieldaten · nichts wird versendet · Luis Somer (Willich-Neersen)</footer>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 "use strict";
@@ -1786,7 +1773,7 @@ function classifyReview(m, rating){
 }
 
 function analyzeCustomerInquiry(text, ws){
-  ws=ws||"Frauenarztpraxis [Name]";
+  ws=ws||"Frauenarztpraxis Dr. Holger Bartnitzky";
   var mk=maskText(text), m=mk.masked, map=mk.tokenMap;
   var cat=classifyInquiry(text);
   var urg=determineUrgency(text);
@@ -1813,7 +1800,7 @@ function analyzeCustomerInquiry(text, ws){
 }
 
 function analyzeGoogleReview(text, rating, name, ws){
-  ws=ws||"Frauenarztpraxis [Name]";
+  ws=ws||"Frauenarztpraxis Dr. Holger Bartnitzky";
   var r=Math.max(1, Math.min(5, parseInt(rating,10)||5));
   name=(name||"").trim();
   var comb=name ? "Name: "+name+"\n"+text : text;
@@ -1908,7 +1895,7 @@ var BOOST_PRESETS = [
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const hlTokens = (s) => esc(s).replace(/\[[A-Z]+_\d+\]/g, (m) => '<span class="tok">' + m + "</span>");
-const wsName = () => ($("workshop").value || "").trim() || "Frauenarztpraxis [Name]";
+const wsName = () => ($("workshop").value || "").trim() || "Frauenarztpraxis Dr. Holger Bartnitzky";
 const prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
@@ -2120,7 +2107,7 @@ let lastBoostMsg = "";
 function renderBoost(notify) {
   const name = $("bName").value.trim() || "";
   const contact = $("bContact").value.trim() || "Kontakt";
-  const link = $("bLink").value.trim() || "https://g.page/r/frauenarztpraxis-name-platzhalter/review";
+  const link = $("bLink").value.trim() || "https://g.page/r/frauenarztpraxis-bartnitzky-demo/review";
   const ws = wsName();
   const hello = name ? "Guten Tag " + name + "," : "Guten Tag,";
 
