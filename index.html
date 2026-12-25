@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PraxisPilot">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14213d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1526" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<title>PraxisPilot · Interaktive iPhone-Demo für Frauenarztpraxis [Name]</title>
+<style>
+@layer reset, tokens, base, components, utilities;
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+    /* Brand & surfaces (Light) */
+    --navy: #14213d;
+    --navy-deep: #0f1a31;
+    --navy-2: #1f335c;
+    --accent: #c24e00;
+    --accent-hover: #a34000;
+    --accent-on: #ffffff;
+    --amber: #f49b38;
+    --amber-on: #101b33;
+    --header-accent: #ffb35c;
+
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --card-subtle: #f6f8fb;
+    --card-draft: #fffaf2;
+    --card-draft-line: #e9c9a2;
+    --text: #1c2430;
+    --muted: #4c5666;
+    --line: #d4dde8;
+    --input-bg: #fafbfd;
+    --input-border: #7e8da3;
+
+    --ok: #146c43;
+    --ok-text: #115c38;
+    --ok-bg: #e6f5ed;
+    --ok-on: #ffffff;
+
+    --danger: #9f1f24;
+    --danger-bg: #fdecec;
+
+    --orange-pill-fg: #8f3a00;
+    --orange-pill-bg: #fff2e4;
+
+    --blue-fg: #14498a;
+    --blue-bg: #e8f1fc;
+
+    --sms-wrap: #e6ecf3;
+    --sms-wa-bg: #dcf8c6;
+    --sms-wa-fg: #142818;
+    --sms-wa-line: #b7dfa0;
+
+    --focus-ring: #c24e00;
+    --shadow-card: 0 1px 2px rgba(20, 33, 61, 0.05), 0 6px 18px rgba(20, 33, 61, 0.06);
+    --shadow-nav: 0 4px 14px rgba(15, 26, 49, 0.22);
+    --radius-card: 16px;
+    --radius-ctrl: 11px;
+    --radius-pill: 999px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --navy: #0f1a30;
+      --navy-deep: #0a1222;
+      --navy-2: #192b4d;
+      --accent: #f59e3d;
+      --accent-hover: #ffae52;
+      --accent-on: #101b33;
+      --amber: #f59e3d;
+      --amber-on: #101b33;
+      --header-accent: #ffb866;
+
+      --bg: #0c1320;
+      --card: #172030;
+      --card-subtle: #1e293d;
+      --card-draft: #231f1a;
+      --card-draft-line: #664928;
+      --text: #e8edf5;
+      --muted: #a9b6c9;
+      --line: #2d3b52;
+      --input-bg: #111927;
+      --input-border: #5c6e8a;
+
+      --ok: #4cd28c;
+      --ok-text: #8ff0bc;
+      --ok-bg: #133526;
+      --ok-on: #072214;
+
+      --danger: #ffb4b8;
+      --danger-bg: #3d171a;
+
+      --orange-pill-fg: #ffc78a;
+      --orange-pill-bg: #3b2410;
+
+      --blue-fg: #9ec8ff;
+      --blue-bg: #162c49;
+
+      --sms-wrap: #111927;
+      --sms-wa-bg: #193825;
+      --sms-wa-fg: #e2f8e8;
+      --sms-wa-line: #2c5c3f;
+
+      --focus-ring: #ffb866;
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.25);
+      --shadow-nav: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--accent);
+    scrollbar-color: var(--input-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 0.9375rem;
+    caret-color: var(--accent);
+    text-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: var(--amber-on);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+
+  p, li, .note {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--blue-fg);
+    text-underline-offset: 0.18em;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    inset-block-start: calc(8px + env(safe-area-inset-top));
+    inset-inline-start: 12px;
+    z-index: 100;
+    background: var(--amber);
+    color: var(--amber-on);
+    font-weight: 700;
+    padding: 0.6rem 0.95rem;
+    border-radius: var(--radius-ctrl);
+    text-decoration: none;
+    box-shadow: var(--shadow-nav);
+  }
+
+  header {
+    background: linear-gradient(140deg, var(--navy), var(--navy-2));
+    color: #ffffff;
+    padding-block-start: calc(0.9rem + env(safe-area-inset-top));
+    padding-block-end: 0.95rem;
+    padding-inline-start: calc(1rem + env(safe-area-inset-left));
+    padding-inline-end: calc(1rem + env(safe-area-inset-right));
+  }
+
+  .hdr-inner {
+    max-inline-size: 42.5rem;
+    margin-inline: auto;
+  }
+
+  .hdr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  header h1 span {
+    color: var(--header-accent);
+  }
+
+  .hdr-sub {
+    margin: 0.25rem 0 0.65rem;
+    font-size: 0.84rem;
+    color: #d6e0f0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(20, 108, 67, 0.28);
+    border: 1px solid #57d996;
+    color: #e4fcef;
+    border-radius: var(--radius-pill);
+    padding: 0.28rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: #57d996;
+    flex: none;
+  }
+
+  .ws-bar {
+    margin-block-start: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-ctrl);
+    padding: 0.4rem 0.7rem;
+  }
+
+  .ws-bar label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #dce6f7;
+    margin: 0;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .ws-bar input {
+    flex: 1;
+    min-inline-size: 0;
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.2rem 0.35rem;
+    border-radius: 6px;
+  }
+
+  .ws-bar input::placeholder {
+    color: #c2d0e6;
+  }
+
+  nav.tabs-nav {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    background: var(--navy-deep);
+    box-shadow: var(--shadow-nav);
+    padding-block: 0.5rem;
+    padding-inline-start: calc(0.65rem + env(safe-area-inset-left));
+    padding-inline-end: calc(0.65rem + env(safe-area-inset-right));
+  }
+
+  .tabs-grid {
+    max-inline-size: 42.5rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .tabs-grid button {
+    min-block-size: 3.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-ctrl);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e4ecf8;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0.4rem 0.3rem;
+    line-height: 1.2;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tabs-grid button .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.88;
+    letter-spacing: 0.02em;
+  }
+
+  .tabs-grid button[aria-selected="true"] {
+    background: var(--amber);
+    color: var(--amber-on);
+    border-color: var(--amber);
+  }
+
+  .tabs-grid button[aria-selected="true"] .tag {
+    opacity: 1;
+    font-weight: 700;
+  }
+
+  main {
+    padding-block-start: 0.9rem;
+    padding-block-end: calc(1.75rem + env(safe-area-inset-bottom));
+    padding-inline-start: calc(0.75rem + env(safe-area-inset-left));
+    padding-inline-end: calc(0.75rem + env(safe-area-inset-right));
+    max-inline-size: 42.5rem;
+    margin-inline: auto;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    margin-block-end: 0.9rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line);
+    min-inline-size: 0;
+  }
+
+  .card h2 {
+    margin: 0 0 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    margin: 1rem 0 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .step-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--blue-bg);
+    color: var(--blue-fg);
+    white-space: nowrap;
+  }
+
+  .step-pill.s1 {
+    background: var(--orange-pill-bg);
+    color: var(--orange-pill-fg);
+  }
+
+  .step-pill.s2 {
+    background: var(--blue-bg);
+    color: var(--blue-fg);
+  }
+
+  .step-pill.ok {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+
+  label, .field-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0.7rem 0 0.28rem;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="url"],
+  select,
+  textarea {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    padding: 0.65rem 0.75rem;
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-ctrl);
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.9;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--accent);
+    background: var(--card);
+  }
+
+  textarea {
+    min-block-size: 5.75rem;
+    resize: vertical;
+  }
+
+  .textarea-compact {
+    min-block-size: 4.35rem;
+  }
+
+  .row2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  @media (max-width: 390px) {
+    .row2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.45rem 0 0.7rem;
+  }
+
+  .chip {
+    border: 1.5px solid var(--input-border);
+    background: var(--card-subtle);
+    color: var(--text);
+    border-radius: var(--radius-pill);
+    padding: 0.45rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-block-size: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .chip.active,
+  .chip[aria-pressed="true"] {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .chip.active,
+    .chip[aria-pressed="true"] {
+      background: var(--amber);
+      color: var(--amber-on);
+      border-color: var(--amber);
+    }
+  }
+
+  .btn {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    border: 0;
+    border-radius: var(--radius-ctrl);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.7rem 0.95rem;
+    margin-block-start: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-on);
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .btn-navy {
+      background: #27406e;
+      color: #ffffff;
+    }
+  }
+
+  .btn-green {
+    background: var(--ok);
+    color: var(--ok-on);
+  }
+
+  .btn-outline {
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid var(--input-border);
+  }
+
+  .btn-sm {
+    min-block-size: 2.75rem;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.8rem;
+    margin-block-start: 0.55rem;
+  }
+
+  .note {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin: 0.45rem 0 0;
+    max-inline-size: 68ch;
+  }
+
+  .note-lead {
+    margin-block-start: 0;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.45rem 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--card-subtle);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill.urgent {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .pill.ok {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+
+  .pill.orange {
+    background: var(--orange-pill-bg);
+    color: var(--orange-pill-fg);
+  }
+
+  .box {
+    background: var(--card-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-ctrl);
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .box.draft {
+    background: var(--card-draft);
+    border-color: var(--card-draft-line);
+  }
+
+  .tok {
+    background: var(--orange-pill-bg);
+    color: var(--orange-pill-fg);
+    font-weight: 700;
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .sms-wrap {
+    background: var(--sms-wrap);
+    border-radius: 14px;
+    padding: 0.8rem;
+    margin-block-start: 0.6rem;
+    border: 1px solid var(--line);
+  }
+
+  .sms-wrap-tight {
+    margin-block-start: 0.3rem;
+  }
+
+  .sms-meta {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-align: center;
+    margin-block-end: 0.55rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sms-bubble {
+    background: #146c43;
+    color: #ffffff;
+    border-radius: 16px 16px 4px 16px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.48;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(20, 108, 67, 0.22);
+  }
+
+  .sms-bubble.wa {
+    background: var(--sms-wa-bg);
+    color: var(--sms-wa-fg);
+    border: 1px solid var(--sms-wa-line);
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: none;
+  }
+
+  .sms-bubble.in {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 16px 16px 16px 4px;
+    box-shadow: none;
+  }
+
+  .sms-link {
+    display: inline-block;
+    margin-block-start: 0.4rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+    font-size: 0.84rem;
+  }
+
+  .sms-bubble.wa .sms-link {
+    background: rgba(20, 108, 67, 0.14);
+    color: var(--ok-text);
+  }
+
+  .call-alert {
+    background: linear-gradient(135deg, #2d1418, #4b1d22);
+    color: #ffffff;
+    border-radius: 13px;
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-block-end: 0.65rem;
+    border: 1px solid rgba(255, 160, 165, 0.24);
+  }
+
+  .call-alert strong {
+    display: block;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .call-alert span {
+    font-size: 0.8rem;
+    color: #f4d6d8;
+  }
+
+  .call-badge {
+    background: #b8252a;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .order-card {
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .order-card {
+      border-color: var(--line);
+    }
+  }
+
+  .order-hdr {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .order-hdr strong {
+    font-size: 0.92rem;
+  }
+
+  .kv-list {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.35rem 0.6rem;
+    font-size: 0.875rem;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kv:last-child {
+    border-bottom: 0;
+  }
+
+  .kv dt {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .kv dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 600;
+    overflow-wrap: break-word;
+  }
+
+  .upload-box {
+    border: 1.5px dashed var(--input-border);
+    border-radius: var(--radius-ctrl);
+    padding: 0.75rem;
+    background: var(--card-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-block-start: 0.35rem;
+  }
+
+  .upload-box.done {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .upload-status {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .upload-box.done .upload-status {
+    color: var(--ok-text);
+  }
+
+  .upload-actions {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .upload-label {
+    margin: 0;
+  }
+
+  .stars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0.4rem 0;
+  }
+
+  .star-btn {
+    min-block-size: 2.75rem;
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-ctrl);
+    background: var(--input-bg);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .star-btn.on {
+    background: var(--orange-pill-bg);
+    border-color: var(--accent);
+    color: var(--orange-pill-fg);
+  }
+
+  table.map {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-block-start: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.map th {
+    text-align: start;
+    padding: 0.45rem 0.55rem;
+    border-bottom: 1.5px solid var(--line);
+    color: var(--muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  table.map td {
+    padding: 0.45rem 0.55rem;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: break-word;
+  }
+
+  table.map td:first-child {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--orange-pill-fg);
+    inline-size: 44%;
+  }
+
+  .status-ok {
+    color: var(--ok-text);
+    font-weight: 700;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .status-warn {
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 0.84rem;
+  }
+
+  .subtabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0.55rem 0 0.7rem;
+  }
+
+  .subtabs button {
+    min-block-size: 2.75rem;
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-ctrl);
+    background: var(--card-subtle);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .subtabs button[aria-selected="true"] {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .subtabs button[aria-selected="true"] {
+      background: var(--amber);
+      color: var(--amber-on);
+      border-color: var(--amber);
+    }
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0.4rem 0;
+  }
+
+  .seg button {
+    min-block-size: 2.75rem;
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius-ctrl);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .seg button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-on);
+    border-color: var(--accent);
+  }
+
+  details.bonus {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 0.85rem 1rem;
+    margin-block-end: 0.9rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  details.bonus summary {
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.96rem;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+  }
+
+  details.bonus summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sum-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+  }
+
+  .chev {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    transition: transform 0.2s ease;
+    color: var(--muted);
+  }
+
+  details[open] > summary .chev {
+    transform: rotate(180deg);
+  }
+
+  .rev-out-block {
+    margin-block-start: 0.75rem;
+  }
+
+  .leak-row {
+    margin-block-start: 0.45rem;
+  }
+
+  /* WerkstattPilot Pakete & Kontakt */
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-block: 0.7rem;
+  }
+
+  @media (max-width: 520px) {
+    .pkg-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pkg-box {
+    background: var(--card-subtle);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pkg-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .pkg-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pkg-price span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pkg-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pkg-pilot {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ok-text);
+    background: var(--ok-bg);
+    border-radius: 8px;
+    padding: 0.35rem 0.55rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .contact-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+  }
+
+  @media (max-width: 460px) {
+    .contact-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-bar .btn {
+    margin-block-start: 0;
+  }
+
+  .icon {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    flex: none;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 0.4rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
+    max-inline-size: 42.5rem;
+    margin-inline: auto;
+  }
+
+  .toast {
+    position: fixed;
+    inset-inline-start: 50%;
+    inset-block-end: calc(1.1rem + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(1rem);
+    background: var(--navy);
+    color: #ffffff;
+    padding: 0.65rem 1.05rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 40;
+    max-inline-size: 90vw;
+    text-align: center;
+    box-shadow: var(--shadow-nav);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (pointer: coarse) {
+    .chip, .btn-sm, .seg button, .subtabs button, .star-btn {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs-grid button, .chip, .btn, .chev, .toast, input, select, textarea {
+      transition: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .card, .order-card, .sms-bubble, .pill, .step-pill, .btn, .chip, .tabs-grid button {
+      border: 1px solid CanvasText;
+    }
+    .tabs-grid button[aria-selected="true"],
+    .chip[aria-pressed="true"],
+    .seg button[aria-pressed="true"],
+    .subtabs button[aria-selected="true"] {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+@layer utilities {
+  .hidden {
+    display: none !important;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .copy-fallback {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: -9999px;
+    opacity: 0;
+    block-size: 1px;
+    inline-size: 1px;
+    min-block-size: 0;
+    font-size: 1rem;
+  }
+}
+
+  .demo-banner {
+    max-inline-size: 42.5rem;
+    margin: 0.75rem auto 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background: #fff4e5;
+    border: 1px solid #e0a15a;
+    color: #6a3b00;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  @media (prefers-color-scheme: dark) {
+    .demo-banner {
+      background: #3b2a14;
+      border-color: #a87432;
+      color: #ffe2b8;
+    }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden">Zum Hauptinhalt springen</a>
+
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-top">
+      <div>
+        <h1>Praxis<span>Pilot</span></h1>
+        <p class="hdr-sub">Interaktive Live-Demo · Anruf-Retter, Bewertungs-Turbo &amp; DSGVO-Triage</p>
+      </div>
+      <div class="badge">
+        <span class="dot" aria-hidden="true"></span>
+        <span>100 % lokal &amp; offline · DSGVO</span>
+      </div>
+    </div>
+    <div class="ws-bar">
+      <label for="workshop">Praxis:</label>
+      <input id="workshop" type="text" value="Frauenarztpraxis [Name]" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="demo-banner" role="note">
+  <strong>Demo mit erfundenen Beispieldaten.</strong> Nichts wird versendet. Keine echten Patientendaten eingeben. Alle Antworten sind nur Entwürfe und werden erst nach Freigabe durch die Praxis verschickt.
+</div>
+
+<nav class="tabs-nav" aria-label="Demo-Module">
+  <div class="tabs-grid" role="tablist" aria-label="PraxisPilot Demo-Module">
+    <button id="tabCall" type="button" role="tab" aria-selected="true" aria-controls="secCall" tabindex="0">
+      <span>Anruf-Retter</span>
+      <span class="tag">Stufe 1</span>
+    </button>
+    <button id="tabBoost" type="button" role="tab" aria-selected="false" aria-controls="secBoost" tabindex="-1">
+      <span>Bewertungen</span>
+      <span class="tag">Stufe 1</span>
+    </button>
+    <button id="tabTriage" type="button" role="tab" aria-selected="false" aria-controls="secTriage" tabindex="-1">
+      <span>DSGVO &amp; Follow-up</span>
+      <span class="tag">Stufe 2</span>
+    </button>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<!-- ==================== TAB 1: ANRUF-RETTER (STUFE 1) ==================== -->
+<section id="secCall" role="tabpanel" aria-labelledby="tabCall">
+  <div class="card">
+    <h2>1. Verpasster Anruf während der Sprechstunde <span class="step-pill s1">Automatisch nach 15 Sek.</span></h2>
+    <p class="note note-lead">Wähle ein Beispiel aus und simuliere, was passiert, wenn die Anmeldung gerade niemanden ans Telefon holen kann:</p>
+    <div class="chips" id="callPresets" role="group" aria-label="Beispiele für verpasste Anrufe"></div>
+    <div class="call-alert" id="callAlert">
+      <div>
+        <strong id="callCaller">0176 48291034 · Unbekannte Nummer</strong>
+        <span id="callContext">Anmeldung im Gespräch · Anruf nicht angenommen</span>
+      </div>
+      <span class="call-badge">Verpasst</span>
+    </div>
+    <button class="btn btn-primary" id="simCallBtn" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Verpassten Anruf simulieren (15-Sek.-SMS)</span>
+    </button>
+
+    <div id="smsPreview" class="sms-wrap">
+      <div class="sms-meta">Automatische SMS an Anruferin · 15 Sek. nach verpasstem Anruf · nur Simulation, nichts wird versendet</div>
+      <div class="sms-bubble" id="smsText"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Vorklärung durch die Anruferin <span class="step-pill s1">Kein Rückfrage-Ping-Pong</span></h2>
+    <p class="note note-lead">Die Anruferin tippt auf den Link in der SMS und gibt in 30 Sekunden die organisatorischen Angaben an, die die Anmeldung braucht. Beschwerden oder Befunde werden hier nicht abgefragt:</p>
+
+    <div class="row2">
+      <div>
+        <label for="cName">Name</label>
+        <input id="cName" type="text" autocomplete="off" placeholder="z. B. Lena Hoffmann">
+      </div>
+      <div>
+        <label for="cPhone">Rückrufnummer</label>
+        <input id="cPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="z. B. 0176 48291034">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="cPlate">Geburtsdatum (zur Zuordnung)</label>
+        <input id="cPlate" type="text" autocomplete="off" placeholder="z. B. 14.03.1991">
+      </div>
+      <div>
+        <label for="cCar">Bisheriger Termin (falls vorhanden)</label>
+        <input id="cCar" type="text" autocomplete="off" placeholder="z. B. Do., 08.01.2027, 10:30 Uhr">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="cCat">Anliegen</label>
+        <select id="cCat">
+          <option value="Terminanfrage">Terminanfrage</option>
+          <option value="Vorsorge-Termin verschieben">Vorsorge-Termin verschieben</option>
+          <option value="Rezeptwunsch (organisatorisch)">Rezeptwunsch (organisatorisch)</option>
+          <option value="Überweisungswunsch (organisatorisch)">Überweisungswunsch (organisatorisch)</option>
+          <option value="Rückrufbitte">Rückrufbitte</option>
+          <option value="Sonstiges organisatorisches Anliegen">Sonstiges organisatorisches Anliegen</option>
+        </select>
+      </div>
+      <div>
+        <label for="cTime">Wunschzeitraum</label>
+        <select id="cTime">
+          <option value="Schnellstmöglich (morgens)">Schnellstmöglich (morgens)</option>
+          <option value="Diese Woche vormittags">Diese Woche vormittags</option>
+          <option value="Diese Woche nachmittags">Diese Woche nachmittags</option>
+          <option value="Nächste Woche flexibel">Nächste Woche flexibel</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="cDesc">Kurzbeschreibung (nur organisatorisch)</label>
+    <textarea id="cDesc" class="textarea-compact" placeholder="z. B. Termin verschieben, Rückruf am Nachmittag"></textarea>
+
+    <span class="field-label" id="photoLabel">Unterlage (optional, z. B. Terminzettel – in der Demo nur der Dateiname)</span>
+    <div class="upload-box" id="uploadBox" role="group" aria-labelledby="photoLabel">
+      <div class="upload-status" id="uploadStatus">Keine Unterlage angehängt</div>
+      <div class="upload-actions">
+        <button class="chip" id="demoPhotoBtn" type="button">Beispiel-Unterlage anhängen</button>
+        <label for="realFile" class="chip upload-label">Eigene Datei</label>
+        <input id="realFile" type="file" accept="image/*,.pdf" class="visually-hidden">
+      </div>
+    </div>
+
+    <button class="btn btn-navy" id="buildCardBtn" type="button">Fertige Anfrage-Karte für die Anmeldung erzeugen</button>
+  </div>
+
+  <div id="orderOut" class="card">
+    <h2>3. Fertige Anfrage-Karte im Posteingang <span class="step-pill ok">Sofort bearbeitbar</span></h2>
+    <div class="order-card">
+      <div class="order-hdr">
+        <strong id="ocTitle">Anfrage-Karte</strong>
+        <span class="pill urgent" id="ocPrio">Priorität</span>
+      </div>
+      <dl class="kv-list">
+        <div class="kv"><dt>Name</dt><dd id="ocName">–</dd></div>
+        <div class="kv"><dt>Rückruf</dt><dd id="ocPhone">–</dd></div>
+        <div class="kv"><dt>Bisheriger Termin</dt><dd id="ocCar">–</dd></div>
+        <div class="kv"><dt>Geburtsdatum</dt><dd id="ocPlate">–</dd></div>
+        <div class="kv"><dt>Unterlage</dt><dd id="ocDoc">–</dd></div>
+        <div class="kv"><dt>Wunschzeitraum</dt><dd id="ocTime">–</dd></div>
+        <div class="kv"><dt>Beschreibung</dt><dd id="ocDesc">–</dd></div>
+        <div class="kv"><dt>Nächster Schritt</dt><dd id="ocValue">–</dd></div>
+      </dl>
+    </div>
+    <button class="btn btn-green" id="copyOrderBtn" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Anfrage-Karte kopieren</span>
+    </button>
+    <p class="note">Die Karte bleibt in der Demo. Nichts wird versendet. Medizinische Fragen beantwortet nur die Praxis selbst.</p>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: BEWERTUNGS-TURBO (STUFE 1) ==================== -->
+<section id="secBoost" class="hidden" role="tabpanel" aria-labelledby="tabBoost">
+  <div class="card">
+    <h2>1-Klick Google-Bewertungs-Turbo <span class="step-pill s1">Neutrale Bitte, ohne Behandlungsdetails</span></h2>
+    <p class="note note-lead">Die Anmeldung trägt in 10 Sekunden Name und Kontakt ein. Die vorbereitete Nachricht bleibt neutral und nennt weder Anlass noch Behandlung:</p>
+    <div class="chips" id="boostPresets" role="group" aria-label="Beispiel-Kontakte"></div>
+
+    <div class="row2">
+      <div>
+        <label for="bName">Name</label>
+        <input id="bName" type="text" autocomplete="off" value="Markus Schmitz">
+      </div>
+      <div>
+        <label for="bContact">Handynummer / E-Mail</label>
+        <input id="bContact" type="text" autocomplete="off" value="0172 9041182">
+      </div>
+    </div>
+
+    <label for="bService">Interner Anlass (erscheint nicht in der Nachricht)</label>
+    <input id="bService" type="text" autocomplete="off" value="Besuch an der Anmeldung · nur intern">
+
+    <span class="field-label" id="bChannelLabel">Versandkanal</span>
+    <div class="seg" id="bChannelSeg" role="group" aria-labelledby="bChannelLabel">
+      <button type="button" data-ch="SMS" aria-pressed="true">SMS</button>
+      <button type="button" data-ch="WhatsApp" aria-pressed="false">WhatsApp</button>
+      <button type="button" data-ch="E-Mail" aria-pressed="false">E-Mail</button>
+    </div>
+
+    <label for="bLink">Direkter Google-Bewertungslink (Platzhalter)</label>
+    <input id="bLink" type="url" inputmode="url" value="https://g.page/r/frauenarztpraxis-name-platzhalter/review">
+
+    <button class="btn btn-primary" id="genBoostBtn" type="button">Bewertungs-Nachricht erzeugen</button>
+  </div>
+
+  <div class="card" id="boostOut">
+    <h2>Vorbereitete Nachricht (Entwurf) <span class="step-pill ok" id="bChBadge">SMS</span></h2>
+    <div class="sms-wrap sms-wrap-tight">
+      <div class="sms-meta" id="bSendMeta">Entwurf per SMS an 0172 9041182 · wird nicht versendet</div>
+      <div class="sms-bubble" id="bMsgBubble"></div>
+    </div>
+    <button class="btn btn-green" id="copyBoostBtn" type="button">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Nachricht kopieren</span>
+    </button>
+
+    <h3>Freundliche 3-Tage-Erinnerung (optional, 1×, nur Entwurf)</h3>
+    <div class="sms-wrap sms-wrap-tight">
+      <div class="sms-meta">Nur falls nach 72 Std. noch nicht geklickt · danach stoppt das System · nichts wird versendet</div>
+      <div class="sms-bubble in" id="bRemBubble"></div>
+    </div>
+    <p class="note">Die Nachricht geht nur an die Person selbst und nennt keinen Anlass. Ob und wie eine Praxis um Bewertungen bitten darf, sollte vor einem echten Einsatz geprüft werden. In der Demo wird nichts versendet.</p>
+  </div>
+
+  <details class="bonus" id="bonusReview">
+    <summary>
+      <span>Bonus: Antwort-Entwurf auf eingehende Bewertung</span>
+      <span class="sum-right">
+        <span class="step-pill s1">Stufe 1 Bonus</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </summary>
+    <p class="note">Öffentliche Antwort-Entwürfe auf neue Google-Bewertungen. Sie bestätigen nie, dass jemand Patientin ist, und nennen keine Behandlungsdetails. Die Praxis prüft und veröffentlicht selbst.</p>
+    <div class="chips" id="revExamples" role="group" aria-label="Beispiel-Bewertungen"></div>
+
+    <span class="field-label" id="starLabel">Sterne-Bewertung</span>
+    <div class="stars" id="starRow" role="group" aria-labelledby="starLabel">
+      <button type="button" class="star-btn" data-r="1" aria-label="1 Stern" aria-pressed="false">1 ★</button>
+      <button type="button" class="star-btn" data-r="2" aria-label="2 Sterne" aria-pressed="false">2 ★</button>
+      <button type="button" class="star-btn" data-r="3" aria-label="3 Sterne" aria-pressed="false">3 ★</button>
+      <button type="button" class="star-btn" data-r="4" aria-label="4 Sterne" aria-pressed="false">4 ★</button>
+      <button type="button" class="star-btn on" data-r="5" aria-label="5 Sterne" aria-pressed="true">5 ★</button>
+    </div>
+
+    <label for="revName">Anzeigename (optional)</label>
+    <input id="revName" type="text" autocomplete="off" placeholder="z. B. Sabine K.">
+    <label for="revText">Bewertungstext</label>
+    <textarea id="revText" placeholder="Google-Bewertung hier einfügen..."></textarea>
+    <button class="btn btn-navy" id="revRun" type="button">DSGVO-Antwort-Entwurf erstellen</button>
+
+    <div id="revOut" class="hidden rev-out-block">
+      <div class="pills"><span class="pill" id="revCat"></span><span class="pill orange" id="revStars"></span></div>
+      <p class="note" id="revRisk"></p>
+      <h3>Maskierter Text</h3>
+      <div class="box" id="revMasked"></div>
+      <h3>Öffentlicher Antwort-Entwurf (Freigabe durch die Praxis)</h3>
+      <div class="box draft" id="revDraft"></div>
+      <button class="btn btn-green btn-sm" id="revCopy" type="button">Antwort kopieren</button>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== TAB 3: DSGVO-TRIAGE & FOLLOW-UP (STUFE 2) ==================== -->
+<section id="secTriage" class="hidden" role="tabpanel" aria-labelledby="tabTriage">
+  <div class="card">
+    <h2>Mehrkanal-Posteingang &amp; DSGVO-Filter <span class="step-pill s2">Stufe 2</span></h2>
+    <p class="note note-lead">E-Mail, Website &amp; Formulare in einem Posteingang: Name, Telefon, E-Mail, Adresse, Geburtsdatum und gesundheitsbezogene Angaben werden lokal maskiert, fehlende Angaben erkannt, ein organisatorischer Antwort-Entwurf vorbereitet.</p>
+    <div class="chips" id="inqExamples" role="group" aria-label="Beispiel-Anfragen"></div>
+    <label for="inqText">Anfrage (frei bearbeitbar, nur erfundene Daten)</label>
+    <textarea id="inqText" placeholder="Anfrage hier einfügen oder oben Beispiel wählen..."></textarea>
+    <button class="btn btn-primary" id="inqRun" type="button">DSGVO-Maskierung &amp; Triage starten</button>
+  </div>
+
+  <div id="inqOut" class="hidden">
+    <div class="card">
+      <h2>Triage &amp; Vollständigkeits-Check</h2>
+      <div class="pills">
+        <span class="pill" id="inqCat"></span>
+        <span class="pill" id="inqUrg"></span>
+      </div>
+      <h3>Fehlende Angaben</h3>
+      <div class="pills" id="inqMissing"></div>
+      <h3>Lokal maskierter Text (vor einer weiteren Verarbeitung)</h3>
+      <div class="box" id="inqMasked"></div>
+      <div id="inqLeak" class="leak-row"></div>
+      <div class="pills" id="inqSummary"></div>
+      <h3>Maskierungs-Tabelle (verlässt das Gerät nicht)</h3>
+      <table class="map">
+        <caption class="visually-hidden">Zuordnung der lokal maskierten Platzhalter zu den Originalwerten</caption>
+        <thead>
+          <tr>
+            <th scope="col">Platzhalter</th>
+            <th scope="col">Originalwert (lokal)</th>
+          </tr>
+        </thead>
+        <tbody id="inqMap"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Antwort-Entwurf (1-Klick-Freigabe durch die Praxis)</h2>
+      <div class="box draft" id="inqDraft"></div>
+      <button class="btn btn-green" id="inqCopy" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Antwort-Entwurf kopieren</span>
+      </button>
+      <p class="note">Nichts geht automatisch raus – die Praxis prüft und gibt mit einem Klick frei. Der Entwurf ist nur organisatorisch: Termin, Rückruf, fehlende Angaben. Keine medizinische Beratung, keine Diagnose, keine Befundmitteilung.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Automatische Follow-ups <span class="step-pill s2">Stufe 2 Extras · nur Entwürfe</span></h2>
+    <p class="note note-lead">Schalte um, wie das System offene Terminanfragen nachfasst und an Termine erinnert – neutral und ohne Behandlungsdetails:</p>
+    <div class="subtabs" role="tablist" aria-label="Follow-up-Beispiele">
+      <button id="fuOfferBtn" type="button" role="tab" aria-selected="true" aria-controls="fuOfferPane" tabindex="0">48h-Terminanfrage-Nachfassen</button>
+      <button id="fuRemindBtn" type="button" role="tab" aria-selected="false" aria-controls="fuRemindPane" tabindex="-1">24h-Terminerinnerung</button>
+    </div>
+
+    <div id="fuOfferPane" role="tabpanel" aria-labelledby="fuOfferBtn">
+      <div class="pills">
+        <span class="pill orange">Timer: 48 Std. nach Terminvorschlag</span>
+        <span class="pill ok">Offene Anfragen bleiben im Blick</span>
+      </div>
+      <div class="sms-wrap">
+        <div class="sms-meta">Entwurf einer Erinnerung · Terminvorschlag noch offen · wird nicht versendet</div>
+        <div class="sms-bubble in" id="fuOfferText"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="copyFuOffer" type="button">Nachfass-Vorlage kopieren</button>
+    </div>
+
+    <div id="fuRemindPane" class="hidden" role="tabpanel" aria-labelledby="fuRemindBtn">
+      <div class="pills">
+        <span class="pill orange">Timer: 24 Std. vor dem Termin</span>
+        <span class="pill ok">Weniger verpasste Termine</span>
+      </div>
+      <div class="sms-wrap">
+        <div class="sms-meta">Entwurf einer SMS am Vortag um 10:00 Uhr · wird nicht versendet</div>
+        <div class="sms-bubble" id="fuRemindText"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" id="copyFuRemind" type="button">Terminerinnerung kopieren</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HINWEIS ZUR DEMO ==================== -->
+<details class="bonus" id="pricingDetails">
+  <summary>
+    <span>Hinweis zu dieser Demo</span>
+    <span class="sum-right">
+      <span class="step-pill ok">Nur Demo</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+  </summary>
+  <p class="note">Diese Demo zeigt denselben Ablauf wie die WerkstattPilot-Demo, inhaltlich angepasst an eine Frauenarztpraxis. „Frauenarztpraxis [Name]“ ist ein Platzhalter. Alle Namen, Nummern und Angaben sind erfunden. Es werden keine Daten übertragen und nichts wird versendet.</p>
+  <p class="note">Vor einem echten Einsatz mit Patientendaten wären unter anderem die ärztliche Schweigepflicht, ein Vertrag zur Auftragsverarbeitung und die Frage zu klären, welche Dienste Gesundheitsdaten überhaupt verarbeiten dürfen. Diese Demo klärt das nicht.</p>
+  <p class="note">PraxisPilot · Demo · Luis Somer · Willich-Neersen</p>
+</details>
+
+<textarea id="copyFallback" readonly aria-hidden="true" tabindex="-1" class="copy-fallback"></textarea>
+</main>
+
+<footer>PraxisPilot · Interaktive Demo für Frauenarztpraxis [Name] · 100 % lokal &amp; offline · Demo mit erfundenen Beispieldaten · nichts wird versendet · Luis Somer (Willich-Neersen)</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+"use strict";
+/* ===== pii_masker.py (1:1 Port) ===== */
+var NON_PLATE_PREFIXES=new Set(["AM","IM","UM","AB","ZU","CA","NR","TEL","FAX","PLZ","HU","AU","EZ","BJ","KM","PS","KW","VW","ID","GL","SL","EUR","CHF","USD","ST","DR","DE","EN","EU","KFZ","PKW","LKW","SUV","ABS","ESP","AGR","DPF","DSG","TDI","TSI","GTI","AMG","BMW","AUD","FIA","FOR","OPE","REN","SKO","MO","DI","MI","DO","FR","SA","SO"]);
+var NON_PLATE_MIDDLE=new Set(["BJ","EZ","KM","PS","KW","CA","NR","VS"]);
+var NON_NAME_WORDS=new Set(["Praxis","Anmeldung","Sprechstunde","Rezept","Überweisung","Ueberweisung","Vorsorge","Rückruf","Rueckruf","Frauenarztpraxis","Patientin","Beschwerden","Diagnose","Befund","Vielen","Danke","Hallo","Guten","Tag","Morgen","Abend","Bitte","Gerne","Werkstatt","Team","Kundenservice","Termin","Auto","Wagen","Fahrzeug","Rechnung","Preis","Service","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag","Heute","Woche","Monat","Jahr","Uhr","Inspektion","Reifen","Bremsen","Unfall","Motor","Schaden","Telefon","Handy","Email","E-Mail","Kennzeichen","Willich","Viersen","Krefeld","Anrath","Neersen","Schiefbahn"]);
+var WB="(?<![\\p{L}\\p{N}_])", WE="(?![\\p{L}\\p{N}_])"; // Unicode-Wortgrenzen wie Python re
+function ci(w){return w.replace(/\p{L}/gu,function(c){var u=c.toUpperCase(),l=c.toLowerCase();return u===l?c:"["+u+l+"]";});}
+var IBAN_RE=/(?<![A-Za-z0-9])DE\d{2}(?:[\s\-]?\d{4}){4}[\s\-]?\d{2}(?![A-Za-z0-9])/gi;
+var FIN_RE=/(?<![A-Za-z0-9])[A-HJ-NPR-Z0-9]{17}(?![A-Za-z0-9])/g;
+var EMAIL_RE=/(?<![A-Za-z0-9._%+\-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?![A-Za-z0-9\-])/g;
+var PLATE_HYPHEN_RE=/(?<![A-Za-zÄÖÜäöüß0-9])([A-ZÄÖÜ]{1,3})-([A-Z]{1,2})[ \t\-]?(\d{1,4}[EH]?)(?![A-Za-zÄÖÜäöüß0-9])/g;
+var PLATE_SPACE_RE=/(?<![A-Za-zÄÖÜäöüß0-9])([A-ZÄÖÜ]{1,3})[ \t]+([A-Z]{1,2})[ \t]+(\d{1,4}[EH]?)(?![A-Za-zÄÖÜäöüß0-9])/g;
+var PHONE_RE=new RegExp("(?<!\\d)(?:(?:\\+49|0049)[ \\t\\-./]?(?:\\(0\\)[ \\t\\-./]?)?\\d{2,5}(?:[ \\t\\-./]?\\d){5,10}|0(?:1[5-7]\\d|[2-9]\\d{1,3})[ \\t\\-./]\\d{2,4}(?:[ \\t\\-./]?\\d{2,4}){1,3}|0(?:1[5-7]\\d|[2-9]\\d{2,3})\\d{5,8})(?!\\d)","g");
+var DATE_LIKE_RE=/^\d{2}\.\d{2}\.(?:\d{2}|\d{4})$/;
+var NT="[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?";
+var NAME_LABEL_RE=new RegExp("("+WB+"(?:Name|Kunde|Kundin|Patientin|Absender|Absenderin|Ansprechpartner|Kontakt|Von)[ \\t]*:[ \\t]*)("+NT+"(?:[ \\t]+"+NT+"){0,2})","gu");
+var NAME_INTRO_RE=new RegExp("("+WB+"(?:"+["hier ist","hier spricht","mein Name ist","ich bin","ich heiße","ich heisse"].map(ci).join("|")+")[ \\t]+(?:(?:Herr|Frau)[ \\t]+)?)("+NT+"(?:[ \\t]+"+NT+"){1,2})","gu");
+var NAME_SIGNOFF_RE=new RegExp("("+WB+"(?:Mit freundlichen Grüßen|Mit freundlichen Gruessen|Freundliche Grüße|Freundliche Gruesse|Viele Grüße|Viele Gruesse|Beste Grüße|Beste Gruesse|Schöne Grüße|Herzliche Grüße|Liebe Grüße|MfG|MFG|VG|LG|Gruß|Gruss|Grüße|Gruesse)[,! \\t]*(?:\\r?\\n[ \\t]*|[ \\t]+))("+NT+"(?:[ \\t]+"+NT+"){1,2})","gu");
+var NAME_SALUTATION_RE=new RegExp("("+WB+"(?:Herr|Herrn|Frau)[ \\t]+)("+NT+"(?:[ \\t]+"+NT+")?)","gu");
+function MaskState(){this.counters={};this.v2t=new Map();this.tokenMap={};}
+MaskState.prototype.register=function(label,orig){var key=label+"\u0000"+orig;if(this.v2t.has(key))return this.v2t.get(key);var idx=(this.counters[label]||0)+1;this.counters[label]=idx;var tok="["+label+"_"+idx+"]";this.v2t.set(key,tok);this.tokenMap[tok]=orig;return tok;};
+function isValidFin(c){var l=0,d=0;for(var i=0;i<c.length;i++){if(/[A-Za-z]/.test(c[i]))l++;else if(/[0-9]/.test(c[i]))d++;}return l>=3&&d>=4;}
+function isValidName(c){var w=c.trim().split(/\s+/).filter(Boolean);if(!w.length)return false;for(var i=0;i<w.length;i++){if(NON_NAME_WORDS.has(w[i]))return false;var f=w[i][0];if(f===f.toLowerCase()||f!==f.toUpperCase())return false;}return true;}
+function isValidPhone(c){var s=c.trim();if(DATE_LIKE_RE.test(s))return false;var d=s.replace(/\D/g,"");return d.length>=7&&d.length<=15;}
+function maskBase(text){
+  if(!text)return {masked:text,tokenMap:{}};
+  var st=new MaskState(),r=text;
+  r=r.replace(IBAN_RE,function(m){return st.register("IBAN",m);});
+  r=r.replace(FIN_RE,function(m){return isValidFin(m)?st.register("FIN",m):m;});
+  r=r.replace(EMAIL_RE,function(m){return st.register("EMAIL",m);});
+  r=r.replace(PLATE_HYPHEN_RE,function(m,d,l){if(NON_PLATE_PREFIXES.has(d))return m;if(NON_PLATE_MIDDLE.has(l)&&d.length===1)return m;return st.register("KENNZEICHEN",m);});
+  r=r.replace(PLATE_SPACE_RE,function(m,d,l){if(NON_PLATE_PREFIXES.has(d)||NON_PLATE_MIDDLE.has(l))return m;return st.register("KENNZEICHEN",m);});
+  r=r.replace(PHONE_RE,function(m){return isValidPhone(m)?st.register("TELEFON",m):m;});
+  [NAME_LABEL_RE,NAME_INTRO_RE,NAME_SIGNOFF_RE,NAME_SALUTATION_RE].forEach(function(re){
+    r=r.replace(re,function(m,prefix,name){name=name.trim();if(!isValidName(name))return m;return prefix+st.register("NAME",name);});
+  });
+  return {masked:r,tokenMap:st.tokenMap,state:st};
+}
+function restoreText(masked,map){if(!masked||!map||!Object.keys(map).length)return masked;var r=masked;Object.keys(map).sort(function(a,b){return b.length-a.length;}).forEach(function(t){r=r.split(t).join(map[t]);});return r;}
+function summarizeTokenMap(map){var c={};Object.keys(map).forEach(function(t){var inner=t.replace(/^\[+|\]+$/g,"");var i=inner.lastIndexOf("_");var cat=i>=0?inner.slice(0,i):inner;c[cat]=(c[cat]||0)+1;});return c;}
+function findUnmaskedLeaks(masked,map){var l=[];Object.keys(map).forEach(function(t){var o=map[t];if(o&&masked.indexOf(o)>=0)l.push(o);});return l;}
+
+/* ===== Praxis-Erweiterung: Geburtsdatum, Adresse, Versichertennummer, Gesundheitsangaben ===== */
+var MONTHS="(?:Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)";
+var BIRTH_LABEL_RE=new RegExp("("+WB+"(?:Geburtsdatum|Geb\\.|geboren am|geb\\. am|geb am)"+WE+"[ \\t]*:?[ \\t]*)(\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}|\\d{1,2}\\.\\s*"+MONTHS+"\\s+\\d{4})","giu");
+var BIRTH_GEB_RE=new RegExp("("+WB+"geb\\.?[ \\t]+)(\\d{1,2}\\.\\d{1,2}\\.\\d{2,4})","giu");
+var STREET_RE=new RegExp(WB+"[A-ZÄÖÜ][\\p{L}.\\-]*?(?:straße|strasse|str\\.|weg|platz|allee|gasse|ring|damm|ufer|chaussee)"+WE+"[ \\t]*\\d{1,4}[a-z]?(?:[ \\t]*,?[ \\t]*\\d{5}[ \\t]+[A-ZÄÖÜ][\\p{L}\\-]+)?","giu");
+var PLZ_RE=new RegExp("(?<!\\d)\\d{5}[ \\t]+[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?","gu");
+var ADDR_LABEL_RE=new RegExp("("+WB+"(?:Adresse|Anschrift|wohnhaft in|wohnhaft)"+WE+"[ \\t]*:?[ \\t]*)([^\\n.]+)","giu");
+var KVNR_RE=/(?<![A-Za-z0-9])[A-Z]\d{9}(?![A-Za-z0-9])/g;
+
+var HEALTH_TERMS=[
+ "unterleibsschmerz","bauchschmerz","kopfschmerz","rückenschmerz","rueckenschmerz","schmerzen","schmerz",
+ "blutung","blutungen","zwischenblutung","schmierblutung","ausfluss","juckreiz","brennen",
+ "beschwerden","beschwerde","symptom","symptome",
+ "diagnose","diagnostiziert","befund","befunde","laborbefund",
+ "endometriose","myom","myome","zyste","zysten","polyp","polypen",
+ "infektion","entzündung","entzuendung","pilzinfektion","pilz",
+ "schwanger","schwangerschaft","schwangerschaftswoche",
+ "übelkeit","uebelkeit","erbrechen","fieber","krämpfe","kraempfe",
+ "wechseljahre","hitzewallung","hitzewallungen",
+ "hpv","karzinom","tumor","krebs",
+ "medikament","medikamente","antibiotikum","antibiotika",
+ "fehlgeburt","kaiserschnitt",
+ "zystitis","blasenentzündung","blasenentzuendung"
+];
+var HEALTH_LABEL_RE=new RegExp("("+WB+"(?:Beschwerden|Symptome|Diagnose|Befund|Medikamente|Medikation)"+WE+"[ \\t]*:[ \\t]*)([^\\n.]+)","giu");
+function healthRegex(){
+  var parts=HEALTH_TERMS.slice().sort(function(a,b){return b.length-a.length;}).map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");});
+  return new RegExp(WB+"(?:"+parts.join("|")+")\\p{L}*","giu");
+}
+var HEALTH_RE=healthRegex();
+
+function maskText(text){
+  if(!text)return {masked:text,tokenMap:{}};
+  var base=maskBase(text), st=base.state, r=base.masked;
+  r=r.replace(KVNR_RE,function(m){return st.register("VERSICHERTENNR",m);});
+  r=r.replace(BIRTH_LABEL_RE,function(m,prefix,date){return prefix+st.register("GEBURTSDATUM",date);});
+  r=r.replace(BIRTH_GEB_RE,function(m,prefix,date){return prefix+st.register("GEBURTSDATUM",date);});
+  r=r.replace(ADDR_LABEL_RE,function(m,prefix,val){
+    val=val.trim();
+    if(!val || /^\[[A-Z]+_\d+\]$/.test(val)) return m;
+    return prefix+st.register("ADRESSE",val);
+  });
+  r=r.replace(STREET_RE,function(m){ if(m.indexOf("[")>=0) return m; return st.register("ADRESSE",m.trim()); });
+  r=r.replace(PLZ_RE,function(m){return st.register("ADRESSE",m.trim());});
+  r=r.replace(HEALTH_LABEL_RE,function(m,prefix,val){
+    val=val.trim();
+    if(!val) return m;
+    return prefix+st.register("GESUNDHEIT",val);
+  });
+  r=r.split(/(\n+)/).map(function(block){
+    if(/^\n+$/.test(block)) return block;
+    return block.replace(/[^.!?\n]+[.!?]?/g,function(sentence){
+      HEALTH_RE.lastIndex=0;
+      if(!HEALTH_RE.test(sentence)) return sentence;
+      var lead=(sentence.match(/^\s*/)||[""])[0];
+      var trail=(sentence.match(/\s*$/)||[""])[0];
+      var core=sentence.trim();
+      if(!core) return sentence;
+      if(/^\[[A-Z]+_\d+\]$/.test(core)) return sentence;
+      return lead+st.register("GESUNDHEIT",core)+trail;
+    });
+  }).join("");
+  return {masked:r,tokenMap:st.tokenMap};
+}
+function restoreSafe(masked,map){
+  if(!masked||!map)return masked;
+  var r=masked;
+  Object.keys(map).sort(function(a,b){return b.length-a.length;}).forEach(function(t){
+    if(t.indexOf("[GESUNDHEIT_")===0) return;
+    r=r.split(t).join(map[t]);
+  });
+  return r;
+}
+function healthStillVisible(masked){
+  var plain=String(masked||"").replace(/\[[A-ZÄÖÜ]+_\d+\]/g," ");
+  HEALTH_RE.lastIndex=0;
+  return HEALTH_RE.test(plain);
+}
+
+/* ===== Triage für die Praxis: nur organisatorisch ===== */
+var PROVIDER="Lokal (Regelbasiert · 0 externe Aufrufe)";
+var INQUIRY_RULES=[
+ ["Rückrufbitte",["rückruf","rueckruf","zurückrufen","zurueckrufen","rufen sie mich","bitte anrufen"]],
+ ["Vorsorge-Termin verschieben",["verschieb","verlegen","umbuchen","termin absagen","absagen"]],
+ ["Rezeptwunsch (organisatorisch)",["rezept","folgerezept","wiederholungsrezept"]],
+ ["Überweisungswunsch (organisatorisch)",["überweisung","ueberweisung","überweisen","ueberweisen"]],
+ ["Terminanfrage",["termin","vorsorge","sprechstunde"]]
+];
+var URGENT_KW=["dringend","sofort","heute noch","notfall","so schnell wie möglich"];
+var MEDIUM_KW=["diese woche","zeitnah","morgen","bald"];
+var TIMING_RE=new RegExp(WB+"(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|übermorgen|heute|nächste woche|diese woche|vormittag|nachmittag|uhr)"+WE+"|\\d{1,2}\\.\\d{1,2}\\.(?=[\\p{L}\\p{N}_]))","iu");
+
+function classifyInquiry(text){
+  var l=" "+text.toLowerCase()+" ";
+  for(var i=0;i<INQUIRY_RULES.length;i++){
+    if(INQUIRY_RULES[i][1].some(function(k){return l.indexOf(k)>=0;})) return INQUIRY_RULES[i][0];
+  }
+  return "Sonstiges organisatorisches Anliegen";
+}
+function determineUrgency(text){
+  var l=text.toLowerCase();
+  if(URGENT_KW.some(function(k){return l.indexOf(k)>=0;})) return "Hoch";
+  if(MEDIUM_KW.some(function(k){return l.indexOf(k)>=0;})) return "Mittel";
+  return "Normal";
+}
+function extractMissingInfo(original, masked, cat, map){
+  var mi=[];
+  var hasTok=function(prefix){if(masked.indexOf(prefix)>=0)return true;return Object.keys(map||{}).some(function(k){return k.indexOf(prefix)===0;});};
+  var hasContact = hasTok("[TELEFON_") || hasTok("[EMAIL_");
+  var hasName = masked.indexOf("[NAME_")>=0;
+  var hasBirth = masked.indexOf("[GEBURTSDATUM_")>=0 || Object.keys(map||{}).some(function(k){return k.indexOf("[GEBURTSDATUM_")===0;});
+  if(!hasName) mi.push("Ihr Name");
+  if(!hasContact) mi.push("Eine Rückrufnummer oder E-Mail-Adresse");
+  if(cat==="Vorsorge-Termin verschieben"){
+    if(!/\d{1,2}\.\d{1,2}\./.test(original) && !TIMING_RE.test(original.replace(/Geburtsdatum:\s*\d{1,2}\.\d{1,2}\.\d{2,4}/gi,""))) mi.push("Bisheriger Termin");
+    if(!/nächste woche|diese woche|vormittag|nachmittag|lieber|stattdessen|alternativ/i.test(original)) mi.push("Möglicher neuer Zeitraum");
+  } else if(cat==="Terminanfrage" || cat==="Sonstiges organisatorisches Anliegen"){
+    var withoutBirth=original.replace(/(?:Geburtsdatum|geboren am|geb\.?)\s*:?\s*\d{1,2}\.\d{1,2}\.\d{2,4}/gi,"");
+    if(!TIMING_RE.test(withoutBirth)) mi.push("Ihr Wunschzeitraum für einen Termin");
+  } else if(cat==="Rückrufbitte"){
+    if(!/vormittag|nachmittag|abend|uhr|morgen|heute/i.test(original)) mi.push("Wann wir Sie am besten zurückrufen können");
+  } else if(cat==="Rezeptwunsch (organisatorisch)" || cat==="Überweisungswunsch (organisatorisch)"){
+    if(!/abhol|post|praxis/i.test(original)) mi.push("Ob Sie die Unterlage in der Praxis abholen möchten");
+  }
+  if(!hasBirth && (cat==="Terminanfrage" || cat==="Vorsorge-Termin verschieben" || cat==="Rezeptwunsch (organisatorisch)" || cat==="Überweisungswunsch (organisatorisch)")){
+    mi.push("Geburtsdatum zur Zuordnung, falls die Praxis es für die Zuordnung braucht");
+  }
+  return mi;
+}
+
+function draftInquiryReply(o){
+  var greeting=o.hasName?"Guten Tag [NAME_1],":"Guten Tag,";
+  var op;
+  if(o.category==="Rückrufbitte") op="vielen Dank für Ihre Nachricht. Wir haben Ihre Rückrufbitte aufgenommen. Die Anmeldung meldet sich telefonisch bei Ihnen, sobald es möglich ist.";
+  else if(o.category==="Vorsorge-Termin verschieben") op="vielen Dank für Ihre Nachricht. Wir haben Ihre Bitte aufgenommen, einen bestehenden Termin zu verschieben. Die Anmeldung prüft freie Zeiten und meldet sich mit einem organisatorischen Vorschlag.";
+  else if(o.category==="Rezeptwunsch (organisatorisch)") op="vielen Dank für Ihre Nachricht. Wir haben Ihren Rezeptwunsch als organisatorische Anfrage aufgenommen. Ob und wann die Unterlage bereitliegt, teilt Ihnen die Praxis nach interner Prüfung mit. Dieser Entwurf enthält keine medizinische Einschätzung.";
+  else if(o.category==="Überweisungswunsch (organisatorisch)") op="vielen Dank für Ihre Nachricht. Wir haben Ihren Überweisungswunsch als organisatorische Anfrage aufgenommen. Die Praxis prüft das intern und meldet sich zum organisatorischen Ablauf. Dieser Entwurf enthält keine medizinische Einschätzung.";
+  else if(o.category==="Terminanfrage") op="vielen Dank für Ihre Terminanfrage. Die Anmeldung prüft die freien Zeiten und meldet sich mit einem Terminvorschlag.";
+  else op="vielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen organisatorisch aufgenommen und melden uns, sobald die Anmeldung es geprüft hat.";
+  var mb=o.missing.length
+    ? "\n\nDamit die Anmeldung Ihre Anfrage zuordnen kann, fehlen noch folgende Angaben:\n"+o.missing.map(function(x){return "- "+x;}).join("\n")
+    : "\n\nDie organisatorischen Angaben sind vollständig. Die Anmeldung meldet sich mit dem nächsten Schritt.";
+  var note="\n\nBitte schreiben Sie in einer Antwort keine Beschwerden, Befunde oder Diagnosen. Medizinische Fragen klärt die Praxis persönlich oder telefonisch.";
+  return greeting+"\n\n"+op+mb+note+"\n\nMit freundlichen Grüßen\nIhr Team der "+o.workshop+"\n\n[Entwurf – wird erst nach Freigabe durch die Praxis versendet. Nichts wurde versendet.]";
+}
+
+function draftReviewReply(cat, ws){
+  if(cat==="Lob") return "Guten Tag,\n\nvielen Dank für Ihre freundliche Rückmeldung. Wir freuen uns über Ihre Worte.\n\nFreundliche Grüße\nIhr Team der "+ws;
+  if(cat==="Wartezeit") return "Guten Tag,\n\nvielen Dank für Ihre Rückmeldung. Hinweise zur Organisation und zu Wartezeiten nehmen wir ernst. Aus Gründen der Vertraulichkeit gehen wir öffentlich nicht auf einzelne Vorgänge ein. Wenn Sie möchten, erreichen Sie uns telefonisch.\n\nFreundliche Grüße\nIhr Team der "+ws;
+  if(cat==="Erreichbarkeit") return "Guten Tag,\n\nvielen Dank für Ihre Rückmeldung. Wir bedauern, wenn die Erreichbarkeit nicht Ihren Erwartungen entsprochen hat. Aus Gründen der Vertraulichkeit besprechen wir öffentlich keine einzelnen Vorgänge. Sie erreichen uns gerne telefonisch.\n\nFreundliche Grüße\nIhr Team der "+ws;
+  return "Guten Tag,\n\nvielen Dank für Ihre Rückmeldung. Wir nehmen Hinweise ernst. Aus Gründen der Vertraulichkeit gehen wir öffentlich nicht auf einzelne Vorgänge ein. Wenn Sie möchten, erreichen Sie uns telefonisch.\n\nFreundliche Grüße\nIhr Team der "+ws;
+}
+
+function classifyReview(m, rating){
+  var l=m.toLowerCase();
+  var w=["gewartet","wartezeit","zu lange","verspät","verspaet","unpünktlich","langsam","wartezimmer"];
+  var e=["nicht erreicht","niemand geht","telefon","rückruf","rueckruf","besetzt","mailbox","erreichbar"];
+  var c=["unfreundlich","nie wieder","enttäuscht","enttaeuscht","schlecht","unverschämt","ernst genommen"];
+  var has=function(a){return a.some(function(k){return l.indexOf(k)>=0;});};
+  if(rating>=4 && !has(c) && !has(w)) return "Lob";
+  if(has(w)) return "Wartezeit";
+  if(has(e)) return "Erreichbarkeit";
+  return rating>=4 ? "Lob" : "Kritik";
+}
+
+function analyzeCustomerInquiry(text, ws){
+  ws=ws||"Frauenarztpraxis [Name]";
+  var mk=maskText(text), m=mk.masked, map=mk.tokenMap;
+  var cat=classifyInquiry(text);
+  var urg=determineUrgency(text);
+  var mi=extractMissingInfo(text, m, cat, map);
+  var dm=draftInquiryReply({category:cat, missing:mi, workshop:ws, hasName:m.indexOf("[NAME_1]")>=0});
+  var restored=restoreSafe(dm, map);
+  return {
+    stage:"Stufe 2: Praxis-Anfragen-Triage",
+    original_text:text,
+    masked_text:m,
+    token_map:map,
+    masking_summary:summarizeTokenMap(map),
+    leaks_detected:findUnmaskedLeaks(m, map),
+    health_visible:healthStillVisible(m),
+    category:cat,
+    urgency:urg,
+    missing_info:mi,
+    draft_reply_masked:dm,
+    draft_reply_restored:restored,
+    adapter:PROVIDER,
+    review_required:true,
+    auto_send:false
+  };
+}
+
+function analyzeGoogleReview(text, rating, name, ws){
+  ws=ws||"Frauenarztpraxis [Name]";
+  var r=Math.max(1, Math.min(5, parseInt(rating,10)||5));
+  name=(name||"").trim();
+  var comb=name ? "Name: "+name+"\n"+text : text;
+  var mk=maskText(comb), m=mk.masked, map=mk.tokenMap;
+  var cat=classifyReview(text, r);
+  var risk="Prüfhinweis: Öffentlich nicht bestätigen, dass jemand Patientin ist, und keine Behandlungsdetails nennen. Die Praxis gibt die Antwort selbst frei.";
+  return {
+    stage:"Stufe 1: Google-Bewertungs-Antwort",
+    rating:r,
+    original_text:comb,
+    masked_text:m,
+    token_map:map,
+    masking_summary:summarizeTokenMap(map),
+    leaks_detected:findUnmaskedLeaks(m, map),
+    review_category:cat,
+    risk_hint:risk,
+    draft_reply:draftReviewReply(cat, ws),
+    adapter:PROVIDER,
+    review_required:true,
+    auto_send:false
+  };
+}
+
+var DEMO_INQUIRIES=[
+ {id:"demo_termin",label:"Terminanfrage mit Beschwerde",text:"Hallo, hier ist Lena Hoffmann aus Willich. Ich habe seit Tagen starke Unterleibsschmerzen und eine Diagnose Endometriose steht im Raum. Ich brauche bitte einen Termin. Geburtsdatum: 14.03.1991. Erreichbar unter 0171 4829103 oder lena.hoffmann@beispiel-mail.de. Meine Adresse: Musterstraße 12, 47877 Willich.\nViele Grüße, Lena Hoffmann"},
+ {id:"demo_rezept",label:"Rezeptwunsch (organisatorisch)",text:"Guten Tag,\n\nich möchte bitte ein Folgerezept abholen. Geburtsdatum: 02.11.1984. Können Sie mir sagen, wann es bereitliegt?\n\nMit freundlichen Grüßen\nAnna Schmidt\nTel: 02154/891234"},
+ {id:"demo_rueckruf",label:"Rückrufbitte",text:"Name: Miriam Keller\nKontakt: +49 152 33445566 / m.keller@beispiel-mail.de\n\nBitte rufen Sie mich zurück. Am besten nachmittags. Es geht um eine organisatorische Frage zu meinem Termin."},
+ {id:"demo_verschieben",label:"Vorsorge-Termin verschieben",text:"Guten Tag, ich möchte meinen Vorsorge-Termin am Donnerstag verschieben. Nächste Woche vormittags wäre gut. Geburtsdatum: 21.07.1979.\nLG Sabine Krüger (02156-774120)"},
+ {id:"demo_befund",label:"Überweisung, Angaben fehlen",text:"Hallo, ich brauche eine Überweisung. Bitte um Rückmeldung.\nViele Grüße\nJulia Neumann"}
+];
+var DEMO_REVIEWS=[
+ {id:"rev_lob",label:"5★ Lob",rating:5,reviewer_name:"Stefan Berger",text:"Sehr freundliches Team an der Anmeldung, alles gut organisiert. Gerne wieder."},
+ {id:"rev_wartezeit",label:"3★ Wartezeit",rating:3,reviewer_name:"Julia Becker",text:"Freundliches Team, aber ich habe trotz Termin fast 45 Minuten im Wartezimmer gewartet."},
+ {id:"rev_erreichbar",label:"2★ Erreichbarkeit",rating:2,reviewer_name:"Markus Hoffmann",text:"Telefonisch war niemand zu erreichen, auf den Rückruf musste ich bis zum nächsten Tag warten."},
+ {id:"rev_kritik",label:"1★ Kritik mit Behandlungsdetail",rating:1,reviewer_name:"Petra Klein",text:"Nach der Untersuchung wegen Unterleibsschmerzen fühlte ich mich nicht ernst genommen. Die Diagnose wurde kaum erklärt. Sehr enttäuschend."}
+];
+
+var CALL_PRESETS = [
+  {
+    label: "Verpasst in der Sprechstunde",
+    caller: "0176 48291034 · Anruf während der Sprechstunde",
+    context: "Anmeldung im Gespräch · Anruf nach 15 Sek. nicht angenommen",
+    name: "Lena Hoffmann",
+    phone: "0176 48291034",
+    plate: "14.03.1991",
+    car: "–",
+    cat: "Terminanfrage",
+    time: "Diese Woche vormittags",
+    desc: "Terminanfrage. Bitte Rückruf zur Terminvergabe. Keine Beschwerden angegeben.",
+    photo: false,
+    photoName: "",
+    value: "Anmeldung ruft zur Terminvergabe zurück"
+  },
+  {
+    label: "Rückrufbitte",
+    caller: "0171 6520918 · Rückrufbitte",
+    context: "Sprechstunde läuft · automatische SMS nach 15 Sek. ausgelöst",
+    name: "Sabine Krüger",
+    phone: "0171 6520918",
+    plate: "21.07.1979",
+    car: "–",
+    cat: "Rückrufbitte",
+    time: "Diese Woche nachmittags",
+    desc: "Bitte um Rückruf am Nachmittag zu einer organisatorischen Frage.",
+    photo: false,
+    photoName: "",
+    value: "Rückruf am Nachmittag vormerken"
+  },
+  {
+    label: "Vorsorge-Termin verschieben",
+    caller: "0151 22984011 · Terminverschiebung",
+    context: "Anmeldung besetzt · Anruf nicht angenommen",
+    name: "Miriam Keller",
+    phone: "0151 22984011",
+    plate: "02.11.1984",
+    car: "Do., 08.01.2027, 10:30 Uhr",
+    cat: "Vorsorge-Termin verschieben",
+    time: "Nächste Woche flexibel",
+    desc: "Vorsorge-Termin verschieben. Neuer Zeitraum: nächste Woche, flexibel.",
+    photo: true,
+    photoName: "terminzettel_beispiel.pdf",
+    value: "Freien Ersatztermin prüfen und Vorschlag vorbereiten"
+  }
+];
+
+var BOOST_PRESETS = [
+  { label: "Kontakt nach Besuch", name: "Markus Schmitz", contact: "0172 9041182", service: "Besuch an der Anmeldung · nur intern" },
+  { label: "Kontakt per Telefon", name: "Julia Weber", contact: "0160 7731294", service: "Telefonischer Kontakt · nur intern" },
+  { label: "Kontakt per E-Mail", name: "Peter Hofmann", contact: "p.hofmann@beispiel-mail.de", service: "Schriftlicher Kontakt · nur intern" }
+];
+/* ===== UI Helpers ===== */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const hlTokens = (s) => esc(s).replace(/\[[A-Z]+_\d+\]/g, (m) => '<span class="tok">' + m + "</span>");
+const wsName = () => ($("workshop").value || "").trim() || "Frauenarztpraxis [Name]";
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
+
+const CHECK_ICON = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove("show"); }, 2400);
+}
+
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt)
+      .then(() => toast("In Zwischenablage kopiert"))
+      .catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+
+function fallbackCopy(txt) {
+  const ta = $("copyFallback");
+  ta.value = txt;
+  ta.select();
+  try {
+    document.execCommand("copy");
+    toast("In Zwischenablage kopiert");
+  } catch (_e) {
+    toast("Bitte Text manuell kopieren");
+  }
+}
+
+function summaryPills(el, obj) {
+  const keys = Object.keys(obj || {});
+  el.innerHTML = keys.length
+    ? keys.map((k) => '<span class="pill orange">' + esc(k) + ": " + obj[k] + "×</span>").join("")
+    : '<span class="pill">Keine sensiblen Daten gefunden</span>';
+}
+
+/* ===== Accessible Tablist Helper ===== */
+function initTablist(tabs, onSelect) {
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => onSelect(idx, false));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        onSelect(next, true);
+      }
+    });
+  });
+}
+
+/* ===== Main Tab Navigation ===== */
+const mainTabs = [
+  { btn: $("tabCall"), panel: $("secCall") },
+  { btn: $("tabBoost"), panel: $("secBoost") },
+  { btn: $("tabTriage"), panel: $("secTriage") }
+];
+
+function selectMainTab(activeIdx, moveFocus) {
+  mainTabs.forEach((item, i) => {
+    const on = i === activeIdx;
+    item.btn.setAttribute("aria-selected", on ? "true" : "false");
+    item.btn.setAttribute("tabindex", on ? "0" : "-1");
+    item.panel.classList.toggle("hidden", !on);
+  });
+  if (moveFocus) mainTabs[activeIdx].btn.focus();
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
+}
+initTablist(mainTabs.map((t) => t.btn), selectMainTab);
+
+/* ===== TAB 1: Anruf-Retter ===== */
+let currentPhoto = "";
+let lastOrderText = "";
+let lastExplicitVal = "";
+
+function renderSms() {
+  const ws = wsName();
+  $("smsText").innerHTML =
+    "Guten Tag! Hier ist " + esc(ws) + ". Wir sind gerade in der Sprechstunde und konnten Ihren Anruf nicht annehmen.\n\n" +
+    "Teilen Sie uns kurz Ihr organisatorisches Anliegen mit, zum Beispiel Termin oder Rückruf. Bitte keine Beschwerden oder Befunde in diese Nachricht schreiben. Wir melden uns bei Ihnen:\n" +
+    '<span class="sms-link">https://anfrage.frauenarztpraxis-name.example/kurz</span>' +
+    "\n\nDemo: Diese SMS wird nicht versendet.";
+}
+
+function setPhoto(name) {
+  currentPhoto = name || "";
+  const box = $("uploadBox");
+  if (currentPhoto) {
+    box.classList.add("done");
+    $("uploadStatus").innerHTML = CHECK_ICON + "<span>Angehängt: " + esc(currentPhoto) + "</span>";
+  } else {
+    box.classList.remove("done");
+    $("uploadStatus").textContent = "Keine Unterlage angehängt";
+  }
+}
+
+function nextStep(cat) {
+  if (cat === "Rückrufbitte") return "Rückruf vormerken";
+  if (cat === "Vorsorge-Termin verschieben") return "Ersatztermin prüfen und Vorschlag vorbereiten";
+  if (cat === "Rezeptwunsch (organisatorisch)") return "Rezeptwunsch intern an die Praxis geben";
+  if (cat === "Überweisungswunsch (organisatorisch)") return "Überweisungswunsch intern an die Praxis geben";
+  if (cat === "Terminanfrage") return "Anmeldung ruft zur Terminvergabe zurück";
+  return "Organisatorisch prüfen";
+}
+
+function buildOrderCard(explicitVal, scroll) {
+  lastExplicitVal = explicitVal || "";
+  const name = $("cName").value.trim() || "Nicht angegeben";
+  const phone = $("cPhone").value.trim() || "Nicht angegeben";
+  const car = $("cCar").value.trim() || "Nicht angegeben";
+  const plate = $("cPlate").value.trim() || "Nicht angegeben";
+  const cat = $("cCat").value;
+  const time = $("cTime").value;
+  const desc = $("cDesc").value.trim() || "–";
+  const urgent = /dringend/i.test(desc);
+  const val = lastExplicitVal || nextStep(cat);
+
+  $("ocTitle").textContent = "Anfrage · " + cat;
+  $("ocPrio").textContent = urgent ? "Hoch · Rückruf priorisieren" : "Normal · Rückruf planen";
+  $("ocPrio").className = "pill " + (urgent ? "urgent" : "ok");
+  $("ocName").textContent = name;
+  $("ocPhone").textContent = phone;
+  $("ocCar").textContent = car;
+  $("ocPlate").textContent = plate;
+  $("ocDoc").textContent = currentPhoto ? "Angehängt: " + currentPhoto + " (nur Dateiname, lokal)" : "Nicht angehängt";
+  $("ocTime").textContent = time;
+  $("ocDesc").textContent = desc;
+  $("ocValue").textContent = val;
+
+  lastOrderText =
+    "ANFRAGE-KARTE (" + wsName() + ")\n" +
+    "Anliegen: " + cat + "\n" +
+    "Name: " + name + " | Tel: " + phone + "\n" +
+    "Bisheriger Termin: " + car + " | Geburtsdatum: " + plate + "\n" +
+    "Unterlage: " + (currentPhoto || "offen") + "\n" +
+    "Wunschzeitraum: " + time + "\n" +
+    "Notiz: " + desc + "\n" +
+    "Demo: nichts versendet";
+
+  if (scroll) {
+    $("orderOut").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    toast("Anfrage-Karte für die Anmeldung aktualisiert");
+  }
+}
+
+function loadCallPreset(idx) {
+  const p = CALL_PRESETS[idx];
+  $("callCaller").textContent = p.caller;
+  $("callContext").textContent = p.context;
+  $("cName").value = p.name;
+  $("cPhone").value = p.phone;
+  $("cPlate").value = p.plate;
+  $("cCar").value = p.car;
+  $("cCat").value = p.cat;
+  $("cTime").value = p.time;
+  $("cDesc").value = p.desc;
+  setPhoto(p.photo ? p.photoName : "");
+  Array.from($("callPresets").children).forEach((b, i) => {
+    const active = i === idx;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  renderSms();
+  buildOrderCard(p.value, false);
+}
+
+CALL_PRESETS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = p.label;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => loadCallPreset(i));
+  $("callPresets").appendChild(b);
+});
+
+$("simCallBtn").addEventListener("click", () => {
+  renderSms();
+  toast("15-Sek.-SMS simuliert · nichts versendet");
+  $("smsPreview").scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+});
+$("demoPhotoBtn").addEventListener("click", () => {
+  setPhoto("terminzettel_beispiel.pdf");
+  toast("Beispiel-Unterlage angehängt");
+});
+$("realFile").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (f) {
+    setPhoto(f.name);
+    toast("Datei nur lokal ausgewählt");
+  }
+});
+$("buildCardBtn").addEventListener("click", () => buildOrderCard("", true));
+$("copyOrderBtn").addEventListener("click", () => copyText(lastOrderText));
+
+let boostChannel = "SMS";
+let lastBoostMsg = "";
+
+function renderBoost(notify) {
+  const name = $("bName").value.trim() || "";
+  const contact = $("bContact").value.trim() || "Kontakt";
+  const link = $("bLink").value.trim() || "https://g.page/r/frauenarztpraxis-name-platzhalter/review";
+  const ws = wsName();
+  const hello = name ? "Guten Tag " + name + "," : "Guten Tag,";
+
+  $("bChBadge").textContent = boostChannel;
+  $("bSendMeta").textContent = "Entwurf per " + boostChannel + " an " + contact + " · wird nicht versendet";
+
+  let msg;
+  if (boostChannel === "E-Mail") {
+    msg =
+      "Betreff: Kurze Bitte von " + ws + "\n\n" +
+      hello + "\n\n" +
+      "vielen Dank für Ihren Kontakt. Wenn Sie möchten, freuen wir uns über eine kurze Google-Bewertung:\n" +
+      link + "\n\n" +
+      "Freundliche Grüße\nIhr Team der " + ws + "\n\n[Entwurf – nichts wurde versendet.]";
+  } else {
+    msg =
+      hello + " vielen Dank für Ihren Kontakt mit " + ws + ". " +
+      "Wenn Sie möchten, freuen wir uns über eine kurze Bewertung bei Google:\n" +
+      link + "\n\n[Entwurf – nichts wurde versendet.]";
+  }
+  lastBoostMsg = msg;
+
+  const bubble = $("bMsgBubble");
+  bubble.className = "sms-bubble" + (boostChannel === "WhatsApp" ? " wa" : (boostChannel === "E-Mail" ? " in" : ""));
+  bubble.textContent = msg;
+
+  $("bRemBubble").textContent =
+    hello + " kurze freundliche Erinnerung von " + ws + ": Falls Sie noch einen Moment für eine Google-Bewertung haben, freuen wir uns: " + link + "\n[Entwurf – nichts wurde versendet.]";
+
+  if (notify) {
+    toast("Bewertungs-Nachricht (" + boostChannel + ") als Entwurf bereit");
+    $("boostOut").scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+  }
+}
+
+function setBoostChannel(ch) {
+  boostChannel = ch;
+  Array.from($("bChannelSeg").children).forEach((btn) => {
+    const on = btn.getAttribute("data-ch") === ch;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderBoost(false);
+}
+
+BOOST_PRESETS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = p.label;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => {
+    $("bName").value = p.name;
+    $("bContact").value = p.contact;
+    $("bService").value = p.service;
+    if (p.contact.includes("@")) setBoostChannel("E-Mail");
+    Array.from($("boostPresets").children).forEach((x, j) => {
+      const on = j === i;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderBoost(false);
+  });
+  $("boostPresets").appendChild(b);
+});
+
+Array.from($("bChannelSeg").children).forEach((btn) => {
+  btn.addEventListener("click", () => setBoostChannel(btn.getAttribute("data-ch")));
+});
+$("genBoostBtn").addEventListener("click", () => renderBoost(true));
+$("copyBoostBtn").addEventListener("click", () => copyText(lastBoostMsg));
+
+let rating = 5;
+let lastRev = null;
+
+function setRating(r) {
+  rating = r;
+  Array.from($("starRow").children).forEach((b) => {
+    const val = Number(b.getAttribute("data-r"));
+    b.classList.toggle("on", val <= r);
+    b.setAttribute("aria-pressed", val === r ? "true" : "false");
+  });
+}
+
+Array.from($("starRow").children).forEach((b) => {
+  b.addEventListener("click", () => setRating(Number(b.getAttribute("data-r"))));
+});
+
+DEMO_REVIEWS.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = d.label;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => {
+    $("revName").value = d.reviewer_name || "";
+    $("revText").value = d.text;
+    setRating(d.rating);
+    Array.from($("revExamples").children).forEach((x, j) => {
+      const on = j === i;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+  $("revExamples").appendChild(b);
+});
+
+$("revRun").addEventListener("click", () => {
+  const txt = $("revText").value.trim();
+  if (!txt) {
+    toast("Bitte Bewertungstext eingeben");
+    return;
+  }
+  const r = analyzeGoogleReview(txt, rating, $("revName").value, wsName());
+  lastRev = r;
+  $("revCat").textContent = r.review_category;
+  $("revStars").textContent = r.rating + " ★";
+  $("revRisk").textContent = r.risk_hint;
+  $("revMasked").innerHTML = hlTokens(r.masked_text);
+  $("revDraft").textContent = r.draft_reply;
+  $("revOut").classList.remove("hidden");
+});
+$("revCopy").addEventListener("click", () => {
+  if (lastRev) copyText(lastRev.draft_reply);
+});
+
+let lastInq = null;
+
+function runInq(scroll) {
+  const txt = $("inqText").value.trim();
+  if (!txt) {
+    toast("Bitte eine Anfrage eingeben");
+    return;
+  }
+  const r = analyzeCustomerInquiry(txt, wsName());
+  lastInq = r;
+  $("inqCat").textContent = r.category;
+  $("inqUrg").textContent = "Dringlichkeit: " + r.urgency;
+  $("inqUrg").className = "pill " + (r.urgency === "Hoch" ? "urgent" : "ok");
+  $("inqMissing").innerHTML = r.missing_info.length
+    ? r.missing_info.map((m) => '<span class="pill urgent">Fehlt: ' + esc(m) + "</span>").join("")
+    : '<span class="pill ok">' + CHECK_ICON + "<span>Alle wichtigen Angaben vorhanden</span></span>";
+  $("inqMasked").innerHTML = hlTokens(r.masked_text);
+  const leakBad = r.leaks_detected.length || r.health_visible;
+  $("inqLeak").innerHTML = leakBad
+    ? '<span class="status-warn">Achtung: Es sind noch sensible Werte sichtbar</span>'
+    : '<span class="status-ok">' + CHECK_ICON + "<span>Leak-Check bestanden – keine Originalwerte und keine Gesundheitsangaben im maskierten Text</span></span>";
+  summaryPills($("inqSummary"), r.masking_summary);
+  const keys = Object.keys(r.token_map);
+  $("inqMap").innerHTML = keys.length
+    ? keys.map((k) => "<tr><td>" + esc(k) + "</td><td>" + esc(r.token_map[k]) + "</td></tr>").join("")
+    : "<tr><td>–</td><td>Keine Daten maskiert</td></tr>";
+  $("inqDraft").textContent = r.draft_reply_restored;
+  $("inqOut").classList.remove("hidden");
+  if (scroll) $("inqOut").scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+}
+
+DEMO_INQUIRIES.forEach((d, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = d.label;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => {
+    $("inqText").value = d.text;
+    Array.from($("inqExamples").children).forEach((x, j) => {
+      const on = j === i;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    runInq(false);
+  });
+  $("inqExamples").appendChild(b);
+});
+$("inqRun").addEventListener("click", () => runInq(true));
+$("inqCopy").addEventListener("click", () => {
+  if (lastInq) copyText(lastInq.draft_reply_restored);
+});
+
+function renderFollowups() {
+  const ws = wsName();
+  $("fuOfferText").textContent =
+    "Guten Tag,\n\n" +
+    "vor zwei Tagen haben wir Ihnen einen Terminvorschlag geschickt. " +
+    "Passt der Vorschlag noch, oder sollen wir einen anderen Zeitraum prüfen?\n\n" +
+    "Antworten Sie einfach kurz auf diese Nachricht oder rufen Sie die Anmeldung an. Bitte keine Beschwerden oder Befunde in die Antwort schreiben.\n\n" +
+    "Viele Grüße\nIhr Team der " + ws + "\n\n[Entwurf – nichts wurde versendet.]";
+
+  $("fuRemindText").textContent =
+    "Terminerinnerung von " + ws + ": Morgen um 08:30 Uhr ist Ihr Termin vorgemerkt. " +
+    "Falls etwas dazwischenkommt, geben Sie uns bitte kurz Bescheid.\n\n[Entwurf – nichts wurde versendet.]";
+}
+
+const fuTabs = [
+  { btn: $("fuOfferBtn"), panel: $("fuOfferPane") },
+  { btn: $("fuRemindBtn"), panel: $("fuRemindPane") }
+];
+
+function selectFuTab(activeIdx, moveFocus) {
+  fuTabs.forEach((item, i) => {
+    const on = i === activeIdx;
+    item.btn.setAttribute("aria-selected", on ? "true" : "false");
+    item.btn.setAttribute("tabindex", on ? "0" : "-1");
+    item.panel.classList.toggle("hidden", !on);
+  });
+  if (moveFocus) fuTabs[activeIdx].btn.focus();
+}
+initTablist(fuTabs.map((t) => t.btn), selectFuTab);
+
+$("copyFuOffer").addEventListener("click", () => copyText($("fuOfferText").textContent));
+$("copyFuRemind").addEventListener("click", () => copyText($("fuRemindText").textContent));
+
+$("workshop").addEventListener("input", () => {
+  renderSms();
+  buildOrderCard(lastExplicitVal, false);
+  renderBoost(false);
+  renderFollowups();
+});
+
+loadCallPreset(0);
+renderBoost(false);
+renderFollowups();
+if (DEMO_INQUIRIES.length) {
+  $("inqText").value = DEMO_INQUIRIES[0].text;
+  runInq(false);
+}
+if (DEMO_REVIEWS.length) {
+  $("revName").value = DEMO_REVIEWS[0].reviewer_name || "";
+  $("revText").value = DEMO_REVIEWS[0].text;
+  setRating(DEMO_REVIEWS[0].rating);
+}
+
+window.PRAXIS = {
+  maskText: maskText,
+  restoreText: restoreText,
+  restoreSafe: restoreSafe,
+  analyzeCustomerInquiry: analyzeCustomerInquiry,
+  analyzeGoogleReview: analyzeGoogleReview,
+  DEMO_INQUIRIES: DEMO_INQUIRIES,
+  DEMO_REVIEWS: DEMO_REVIEWS
+};
+
+</script>
+</body>
+</html>
